@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Памятники Новороссии | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: url('../img/mybg.jpg') center/cover no-repeat fixed;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(233, 15, 15, 0.587), rgba(3, 3, 255, 0.671));
+            z-index: -1;
+        }
+
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+        header.scrolled { background: rgba(0, 0, 0, 0.8); padding: 15px 0; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 30px; display: flex; justify-content: space-between; align-items: center; }
+        .logo h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #fff; text-shadow: 0 0 20px rgba(255,217,3,0.6); letter-spacing: 2px; }
+        nav a { color: #fff; text-decoration: none; margin: 0 25px; font-weight: 600; font-size: 1.1rem; position: relative; transition: 0.4s; padding: 8px 0; }
+        nav a::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 0; height: 3px; background: #ff0000; transition: 0.4s; transform: translateX(-50%); }
+        nav a:hover::after, nav a.active::after { width: 100%; }
+        nav a:hover, nav a.active { text-shadow: 0 0 15px #fff; }
+
+
+        :root {
+            --gold: #FFD700;
+            --dnr: #C41E3A;
+            --lnr: #FFD700;
+            --zap: #00AEEF;
+            --kherson: #FF6B35;
+            --glass: rgba(15, 15, 15, 0.75);
+        }
+
+        .monuments-section {
+            padding: 160px 20px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 6rem;
+            background: linear-gradient(45deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 80px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .monuments-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .monument-card {
+            background: var(--glass);
+            backdrop-filter: blur(22px);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transition: all 0.6s ease;
+            opacity: 0;
+            transform: translateY(60px);
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .monument-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .monument-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(255,215,0,0.25);
+            border-color: var(--gold);
+        }
+
+        .mon-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px;
+        }
+
+        .mon-photo {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 625px;
+            border: 3px solid #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+            z-index: 2;
+        }
+
+        .mon-body {
+            padding: 28px 22px;
+            text-align: center;
+        }
+
+        .mon-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .mon-body p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+
+        .dnr-card .mon-header { background-image: url('../static/img/mon1.jpg'); }
+        .lnr-card .mon-header { background-image: url('../static/img/mon2.jpg'); }
+        .zap-card .mon-header { background-image: url('../static/img/mon3.jpg'); }
+        .kherson-card .mon-header { background-image: url('../static/img/mon4.jpg'); }
+        .dnr-card:nth-of-type(5) .mon-header { background-image: url('../static/img/mon5.jpg'); }
+        .lnr-card:nth-of-type(6) .mon-header { background-image: url('../static/img/mon6.jpg'); }
+        .zap-card:nth-of-type(7) .mon-header { background-image: url('../static/img/mon7.jpg'); }
+        .kherson-card:nth-of-type(8) .mon-header { background-image: url('../static/img/mon8.jpg'); }
+        .dnr-card:nth-of-type(9) .mon-header { background-image: url('../static/img/mon9.jpg'); }
+
+
+        .dnr-lnr-title {
+            text-align: center;
+            font-size: 4rem;
+            background: linear-gradient(45deg, #C41E3A, #FFD700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 100px 0 60px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 3px solid #034ff2;
+            backdrop-filter: blur(10px);
+            margin-top: 100px;
+        }
+
+
+        @media (max-width: 992px) {
+            .monuments-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 4.5rem; }
+            .mon-header { height: 300px; padding: 60px; }
+            .mon-photo { width: 500px; }
+        }
+        @media (max-width: 768px) {
+            nav a { margin: 0 10px; font-size: 1rem; }
+            .dnr-lnr-title { font-size: 3rem; }
+        }
+        @media (max-width: 480px) {
+            .section-title { font-size: 3.5rem; }
+            .mon-body h3 { font-size: 1.8rem; }
+            .logo h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <header id="header">
+        <div class="container">
+            <div class="logo"><h2>НОВОРОССИЯ</h2></div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/about">Новороссия</a>
+                <a href="/history">Герои</a>
+                <a href="/monuments" class="active">Памятники</a>
+                <a href="/tourism">Туризм</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="monuments-section">
+        <h1 class="section-title">Памятники Новороссии</h1>
+
+        <div class="monuments-grid">
+
+            <div class="monument-card dnr-card">
+                <div class="mon-header">
+                    <img src="../static/img/s.jpg" alt="Саур-Могила" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Саур-Могила</h3>
+                    <p>Донецкая область<br>Мемориал защитникам Донбасса 1943 и 2014 гг.</p>
+                </div>
+            </div>
+
+            <div class="monument-card lnr-card">
+                <div class="mon-header">
+                    <img src="../static/img/tv.jpg" alt="Памятник в Луганске" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Твоим освободителям, Донбасс</h3>
+                    <p>Донбасс<br>Монумент посвящен воинским частям, освобождавшим Донбасс</p>
+                </div>
+            </div>
+
+
+            <div class="monument-card zap-card">
+                <div class="mon-header">
+                    <img src="../static/img/j.jpg" alt="Мелитополь" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Жертвам фашизма</h3>
+                    <p>Донбасс<br>К 20-й годовщине Победы возле ДК Металлургов был открыт памятник жертвам фашизма</p>
+                </div>
+            </div>
+
+            <!-- ПАМЯТНИК 4 -->
+            <div class="monument-card kherson-card">
+                <div class="mon-header">
+                    <img src="../static/img/bess.jpg" alt="Геническ" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Непокоренные</h3>
+                    <p>Донбасс<br> Памятник был воздвигнут в 1957 году в Парке имени Горького.</p>
+                </div>
+            </div>
+
+            <!-- ПАМЯТНИК 5 -->
+            <div class="monument-card dnr-card">
+                <div class="mon-header">
+                    <img src="../static/img/avia.jpg" alt="Донецк" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Героям-летчикам донецкого авиационного клуба</h3>
+                    <p>Донецк<br>Мемориал установили с целью напоминания о подвигах донецких лётчиков в ходе ВОВ.</p>
+                </div>
+            </div>
+
+            <!-- ПАМЯТНИК 6 -->
+            <div class="monument-card lnr-card">
+                <div class="mon-header">
+                    <img src="../static/img/afgan.jpg" alt="Алчевск" class="mon-photo">
+                </div>
+                <div class="mon-body">
+                    <h3>Памятник погибшим воинам-афганцам</h3>
+                    <p>Донбасс<br>В память о подвиге воинов-интернационалистов в Парке Ленинского комсомола была установлена скульптурная композиция.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+    <div class="container">
+        <p style="text-align:center; max-width:1090px; margin:0 auto 80px; font-size:3rem; box-shadow: 0 0 40px rgb(255, 255, 255); colorgb(255, 255, 255)06;">
+            Памятники ДНР и ЛНР — вечная память.
+            Эти монументы — символ стойкости и героизма Донбасса. Они стоят, чтобы помнили.
+        </p>
+    </div>
+
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Новороссия — память в камне</p>
+        </div>
+    </footer>
+
+    <script>
+        const cards = document.querySelectorAll('.monument-card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        cards.forEach(card => observer.observe(card));
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

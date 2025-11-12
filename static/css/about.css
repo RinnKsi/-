@@ -1,0 +1,392 @@
+﻿
+.about-section {
+    padding: 140px 20px 100px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 6rem;
+    color: #FFD700;
+    margin-bottom: 80px;
+    text-shadow: 8px 8px 30px rgb(16, 16, 16);
+    font-family: 'Oranienbaum', serif;
+}
+
+.republic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+}
+
+.republic-card {
+    background: rgba(179, 176, 176, 0.714);
+    backdrop-filter: blur(22px);
+    border: 3px solid rgba(255, 254, 254, 0.972);
+    border-radius: 35px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+    transition: all 0.6s;
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+.republic-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.republic-card:hover {
+    transform: translateY(-20px);
+    border-color: #ffffff;
+    box-shadow: 0 60px 120px rgba(255, 215, 0, 0.3);
+}
+
+.rep-header {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.rep-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: 1;
+}
+
+.rep-flag {
+    position: absolute;
+    top: 30px;
+    left: 15px;
+    width: 250px;
+    height: 600px;
+    border: 3px solid #000000;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+
+
+.rep-body {
+    padding: 30px 20px;
+    text-align: center;
+    
+}
+
+.rep-body h2 {
+    font-family: 'Oranienbaum', serif;
+    font-size: 3.2rem;
+    color: #010101;
+    margin-bottom: 10px;
+    text-shadow: 4px 4px 15px black;
+}
+
+.rep-body p {
+    font-size: 1.25rem;
+    line-height: 1.9;
+    color: #ffffff;
+}
+
+
+.dnr-card .rep-header {
+    background-image: url('../img/dnr_flag.jpeg');
+    height: 450px;
+    position: relative;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+    
+}
+
+.lnr-card .rep-header {
+    background-image: url('../img/l_flag.png');
+    height: 450px;
+    position: relative;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+    
+}
+
+.zap-card .rep-header {
+    background-image: url('../img/zap.png');
+    height: 450px;
+    position: relative;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+    
+}
+
+.kherson-card .rep-header {
+    background-image: url('../img/h_flag.png');
+    height: 450px;
+    position: relative;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 100px;
+    
+}
+
+
+@media (max-width: 992px) {
+    .republic-grid {
+        grid-template-columns: 1fr;
+    }
+    .rep-header {
+        height: 150px;
+    }
+    .rep-body h2 {
+        font-size: 2.2rem;
+    }
+    .section-title {
+        font-size: 4.5rem;
+    }
+}
+
+
+.about-section {
+    padding: 140px 20px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.section-title {
+    text-align: center;
+    font-size: 6rem;
+    background: linear-gradient(45deg, #fff, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 80px;
+    font-family: 'Oranienbaum', serif;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+.republic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.republic-card {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    transition: all 0.6s ease;
+    opacity: 0;
+    transform: translateY(60px);
+    border: 1px solid rgba(255,215,0,0.2);
+}
+.republic-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.republic-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 30px 80px rgba(255,215,0,0.25);
+    border-color: var(--gold);
+}
+.rep-header {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.rep-flag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 90px;
+    border: 3px solid #fff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    z-index: 2;
+}
+.rep-body {
+    padding: 28px 22px;
+    text-align: center;
+}
+.rep-body h3 {
+    font-family: 'Oranienbaum', serif;
+    font-size: 1.9rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+.rep-body p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #ddd;
+}
+
+
+
+:root {
+    --gold: #FFD700;
+    --dnr: #C41E3A;
+    --lnr: #FFD700;
+    --zap: #00AEEF;
+    --kherson: #FF6B35;
+    --dark: #0a0a0a;
+    --glass: rgba(15, 15, 15, 0.75);
+    --text: #e0e0e0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Roboto', sans-serif;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+
+.page-title {
+    text-align: center;
+    font-family: 'Oranienbaum', serif;
+    font-size: 4.5rem;
+    background: linear-gradient(45deg, #fff, var(--gold), #ff4040);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin-bottom: 60px;
+}
+
+/* Аккордеон */
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.accordion-item {
+    background: var(--glass);
+    backdrop-filter: blur(22px);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    transform: translateY(50px);
+    border: 1px solid rgba(255,215,0,0.2);
+}
+
+.accordion-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.accordion-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 60px rgba(255,215,0,0.25);
+    border-color: var(--gold);
+}
+
+.accordion-item.open {
+    border-color: var(--gold);
+}
+
+/* Заголовок аккордеона */
+.accordion-header {
+    width: 100%;
+    padding: 22px 28px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: 'Oranienbaum', serif;
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.4s ease;
+}
+
+.accordion-header:hover {
+    background: rgba(255,215,0,0.1);
+}
+
+.accordion-header i {
+    font-size: 1.5rem;
+    color: var(--gold);
+}
+
+/* Цветные полоски слева */
+.accordion-item.dnr .accordion-header { border-left: 6px solid var(--dnr); }
+.accordion-item.lnr .accordion-header { border-left: 6px solid var(--lnr); }
+.accordion-item.zap .accordion-header { border-left: 6px solid var(--zap); }
+
+/* Содержимое */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 28px;
+    background: rgba(0,0,0,0.3);
+    transition: max-height 0.6s ease, padding 0.6s ease;
+}
+
+.accordion-content p {
+    padding: 20px 0 15px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #eee;
+}
+
+.myth-img {
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 18px;
+    margin: 15px 0 20px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+/* Открытое состояние */
+.accordion-item.open .accordion-content {
+    max-height: 500px;
+    padding: 20px 28px;
+}
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+    .page-title { font-size: 3.2rem; margin-bottom: 40px; }
+    .accordion-header { font-size: 1.4rem; padding: 18px 22px; }
+    .accordion-content p { font-size: 1rem; }
+    .myth-img { height: 140px; }
+}
+
+@media (max-width: 480px) {
+    .page-title { font-size: 2.6rem; }
+    .accordion-header { font-size: 1.25rem; gap: 10px; }
+    .accordion-header i { font-size: 1.3rem; }
+    .myth-img { height: 120px; }
+}

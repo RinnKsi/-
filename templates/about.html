@@ -1,0 +1,500 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О Новороссии | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/monuments.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@700;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: url('../img/mybg.jpg') center/cover no-repeat fixed;
+            font-family: 'Montserrat', sans-serif;
+            color: white;
+            min-height: 100vh;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, rgba(233, 15, 15, 0.587), rgba(3, 3, 255, 0.671));
+            z-index: -1;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: 0.4s;
+        }
+
+        header.scrolled {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px 0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 20px rgba(255, 217, 3, 0.6);
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: 0.4s;
+            padding: 8px 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: #ff0000;
+            transition: 0.4s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ffffff;
+            text-shadow: 0 0 15px #ffffff;
+        }
+
+
+        :root {
+            --gold: #FFD700;
+            --dnr: #C41E3A;
+            --lnr: #FFD700;
+            --zap: #00AEEF;
+            --kherson: #FF6B35;
+            --dark: #0a0a0a;
+            --glass: rgba(15, 15, 15, 0.75);
+            --text: #e0e0e0;
+        }
+
+        .about-section {
+            padding: 160px 20px 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 6rem;
+            background: linear-gradient(45deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 80px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .republic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .republic-card {
+            background: var(--glass);
+            backdrop-filter: blur(22px);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            transition: all 0.6s ease;
+            opacity: 0;
+            transform: translateY(60px);
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .republic-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .republic-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 80px rgba(255,215,0,0.25);
+            border-color: var(--gold);
+        }
+
+        .rep-header {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px;
+        }
+
+        .rep-flag {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 625px;
+            border: 3px solid #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.7);
+            z-index: 2;
+        }
+
+        .rep-body {
+            padding: 28px 22px;
+            text-align: center;
+        }
+
+        .rep-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .rep-body p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+
+        .dnr-card .rep-header { background-image: url('../img/flag_dnr.jpg'); }
+        .lnr-card .rep-header { background-image: url('../img/flag_lnr.jpg'); }
+        .zap-card .rep-header { background-image: url('../img/flag_zap.jpg'); }
+        .kherson-card .rep-header { background-image: url('../img/flag_kherson.jpg'); }
+
+
+        .myths-section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .myths-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            background: linear-gradient(45deg, #fff, var(--gold), #ff4040);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            margin-bottom: 60px;
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .accordion-item {
+            background: var(--glass);
+            backdrop-filter: blur(22px);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+            transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            opacity: 0;
+            transform: translateY(50px);
+            border: 1px solid rgba(255,215,0,0.2);
+        }
+
+        .accordion-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .accordion-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(255,215,0,0.25);
+            border-color: var(--gold);
+        }
+
+        .accordion-item.open {
+            border-color: var(--gold);
+        }
+
+        .accordion-header {
+            padding: 22px 28px;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            transition: all 0.4s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255,215,0,0.1);
+        }
+
+        .accordion-header i {
+            font-size: 1.5rem;
+            color: var(--gold);
+        }
+
+        .accordion-item.dnr .accordion-header { border-left: 6px solid var(--dnr); }
+        .accordion-item.lnr .accordion-header { border-left: 6px solid var(--lnr); }
+        .accordion-item.zap .accordion-header { border-left: 6px solid var(--zap); }
+        .accordion-item.kherson .accordion-header { border-left: 6px solid var(--kherson); }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 28px;
+            background: rgba(0,0,0,0.3);
+            transition: max-height 0.6s ease, padding 0.6s ease;
+        }
+
+        .accordion-content p {
+            padding: 20px 0 15px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #eee;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 500px;
+            padding: 20px 28px;
+        }
+
+
+        footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 30px 0;
+            text-align: center;
+            border-top: 3px solid #034ff2;
+            backdrop-filter: blur(10px);
+            margin-top: 100px;
+        }
+
+
+        @media (max-width: 992px) {
+            .republic-grid { grid-template-columns: 1fr; }
+            .section-title { font-size: 4.5rem; }
+            .rep-header { height: 300px; padding: 60px; }
+            .rep-flag { width: 500px; }
+        }
+
+        @media (max-width: 768px) {
+            .myths-title { font-size: 3.2rem; }
+            .accordion-header { font-size: 1.4rem; }
+            nav a { margin: 0 10px; font-size: 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .section-title { font-size: 3.5rem; }
+            .rep-body h3 { font-size: 1.8rem; }
+            .logo h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h2>НОВОРОССИЯ</h2>
+            </div>
+            <nav>
+                <a href="/">Главная</a>
+                <a href="/about" class="active">Новороссия</a>
+                <a href="/history">Герои</a>
+                <a href="/monuments">Памятники</a>
+                <a href="/tourism">Туризм</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="about-section">
+        <h1 class="section-title">Четыре республики Новороссии</h1>
+
+        <div class="republic-grid">
+
+            <div class="republic-card dnr-card">
+                <div class="rep-header">
+                    <img src="../static/img/dnr_flag.jpeg" alt="Флаг ДНР" class="rep-flag">
+                </div>
+                <div class="rep-body">
+                    <h3>Донецкая Народная Республика</h3>
+                    <p>Столица — Донецк<br>Сердце русского мира. Символ стойкости и героизма. Здесь родилась Новороссия в 2014 году.</p>
+                </div>
+            </div>
+
+
+            <div class="republic-card lnr-card">
+                <div class="rep-header">
+                    <img src="../static/img/l_flag.png" alt="Флаг ЛНР" class="rep-flag">
+                </div>
+                <div class="rep-body">
+                    <h3>Луганская Народная Республика</h3>
+                    <p>Столица — Луганск<br>Город героев. Вместе с ДНР стоял насмерть за русский мир с первого дня.</p>
+                </div>
+            </div>
+
+
+            <div class="republic-card zap-card">
+                <div class="rep-header">
+                    <img src="../static/img/zap.png" alt="Флаг Запорожья" class="rep-flag">
+                </div>
+                <div class="rep-body">
+                    <h3>Запорожская область</h3>
+                    <p>Центр — Мелитополь<br>Ворота в Крым. 30 сентября 2022 года стала частью России навсегда.</p>
+                </div>
+            </div>
+
+
+            <div class="republic-card kherson-card">
+                <div class="rep-header">
+                    <img src="../static/img/h_flag.png" alt="Флаг Херсона" class="rep-flag">
+                </div>
+                <div class="rep-body">
+                    <h3>Херсонская область</h3>
+                    <p>Центр — Геническ<br>Выход к Чёрному морю. Народ сказал «Да» России на референдуме 2022.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="myths-section">
+        <h2 class="myths-title">
+            <i class="fas fa-scroll"></i> Мифы и легенды Новороссии
+        </h2>
+
+        <div class="accordion">
+            <div class="accordion-item dnr">
+                <button class="accordion-header">
+                    <i class="fas fa-fire"></i> «Огонь Саур-Могилы»
+                </button>
+                <div class="accordion-content">
+                    <p>Легенда гласит: на Саур-Могиле горит вечный огонь, который не гаснет даже под обстрелами. Это дух защитников Донбасса, который охраняет землю.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item lnr">
+                <button class="accordion-header">
+                    <i class="fas fa-ghost"></i> «Призрак Алчевска»
+                </button>
+                <div class="accordion-content">
+                    <p>Говорят, по ночам в Алчевске появляется призрак бойца в форме «Призрака». Это душа Алексея Мозгового, которая следит за своими бойцами.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item zap">
+                <button class="accordion-header">
+                    <i class="fas fa-horse"></i> «Казаки Мелитополя»
+                </button>
+                <div class="accordion-content">
+                    <p>По преданию, духи запорожских казаков возвращаются в Мелитополь, чтобы защищать город от врагов. Их кони слышны в степи по ночам.</p>
+                </div>
+            </div>
+
+            <div class="accordion-item kherson">
+                <button class="accordion-header">
+                    <i class="fas fa-water"></i> «Днепровская русалка»
+                </button>
+                <div class="accordion-content">
+                    
+                    <p>Легенда Херсона: русалка из Днепра поёт по ночам, предсказывая победу русским воинам. Её голос слышен в Геническе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Новороссия — четыре республики, одна судьба</p>
+        </div>
+    </footer>
+
+    <script>
+
+        const cards = document.querySelectorAll('.republic-card, .accordion-item');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+        cards.forEach(card => observer.observe(card));
+
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Аккордеон
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const isOpen = content.style.maxHeight;
+
+                document.querySelectorAll('.accordion-content').forEach(c => {
+                    c.style.maxHeight = null;
+                    c.parentElement.classList.remove('open');
+                });
+
+                if (!isOpen) {
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                    content.parentElement.classList.add('open');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

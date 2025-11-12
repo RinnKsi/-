@@ -1,0 +1,169 @@
+﻿:root {
+    --gold: #FFD700;
+    --dnr: #C41E3A;
+    --lnr: #FFD700;
+    --zap: #00AEEF;
+    --kherson: #FF6B35;
+    --dark: #0f0f0f;
+    --glass: rgba(15, 15, 15, 0.7);
+}
+* { box-sizing: border-box; }
+
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.75)), url('../img/hero-monuments.jpg') center/cover no-repeat;
+    color: #fff;
+    padding: 100px 20px;
+    position: relative;
+}
+.hero-content {
+    max-width: 900px;
+    z-index: 2;
+}
+.hero-title {
+    font-family: 'Oranienbaum', serif;
+    font-size: 6.5rem;
+    background: linear-gradient(45deg, #fff, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    margin: 0 0 20px;
+}
+.hero-subtitle {
+    font-size: 1.9rem;
+    margin: 0 0 15px;
+    color: #eee;
+}
+.hero-date {
+    font-size: 1.4rem;
+    margin: 30px 0;
+    color: #ccc;
+}
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(45deg, var(--gold), #FFA500);
+    color: #000;
+    font-weight: bold;
+    font-size: 1.3rem;
+    padding: 16px 36px;
+    border-radius: 50px;
+    text-decoration: none;
+    box-shadow: 0 8px 25px rgba(255,215,0,0.4);
+    transition: all 0.4s ease;
+    border: 2px solid var(--gold);
+}
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255,215,0,0.6);
+    background: linear-gradient(45deg, #FFA500, var(--gold));
+}
+
+.monuments-section {
+    padding: 80px 20px;
+    background: #0a0a0a;
+}
+.monuments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+.monument-card {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    border: 1px solid rgba(255,215,0,0.2);
+}
+.monument-card.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+.monument-card:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 60px rgba(255,215,0,0.25);
+    border-color: var(--gold);
+}
+.mon-img {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.mon-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+}
+.mon-content {
+    padding: 28px 22px;
+    position: relative;
+}
+.ribbon {
+    position: absolute;
+    top: -12px;
+    right: 15px;
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #fff;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.dnr-ribbon { background: var(--dnr); }
+.lnr-ribbon { background: var(--lnr); }
+.zap-ribbon { background: var(--zap); }
+.kherson-ribbon { background: var(--kherson); }
+.mon-content h3 {
+    font-family: 'Oranienbaum', serif;
+    font-size: 1.75rem;
+    color: var(--gold);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mon-content h3 i {
+    font-size: 1.3rem;
+}
+.location {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #ddd;
+    margin-top: 14px;
+}
+/* АДАПТИВ */
+@media (max-width: 992px) {
+    .hero-title { font-size: 4.8rem; }
+    .monuments-grid { grid-template-columns: 1fr; gap: 25px; }
+}
+@media (max-width: 576px) {
+    .hero-title { font-size: 3.8rem; }
+    .btn-primary { font-size: 1.1rem; padding: 14px 28px; }
+    .mon-img { height: 180px; }
+    .mon-content { padding: 22px 18px; }
+    .mon-content h3 { font-size: 1.55rem; }
+} 

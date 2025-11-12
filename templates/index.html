@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новороссия 2025 | Yes2Day</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <style>
+        .info-section {
+            padding: 100px 20px;
+            max-width: 1500px;
+            margin: 0 auto;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .info-block {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            border: 2px solid rgba(255,215,0,0.4);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s ease-out;
+        }
+        .info-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .info-block h2 {
+            font-family: 'Oranienbaum', serif;
+            font-size: 3.8rem;
+            color: #ffd82c;
+            text-shadow: 5px 5px 20px rgba(0, 0, 0, 0.953);
+            text-align: center;
+        }
+        .info-block p {
+            font-size: 1.35rem;
+            line-height: 2;
+            color: #ffffff;
+        }
+        .info-block ul {
+            text-align: left;
+            font-size: 1.25rem;
+            line-height: 2.1;
+            max-width: 100%;
+        }
+        .info-block li {
+            padding-left: 5px;
+        }
+        .info-block li::marker {
+            color: #ffd82c;
+            font-size: 1.4em;
+        }
+
+        @media (max-width: 992px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .info-block h2 { font-size: 3.2rem; }
+            .info-block { padding: 40px 25px; }
+        }
+        h2{
+            color:  #ffd82c ;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <div class="container">
+            <div class="logo">
+                <h2>НОВОРОССИЯ</h2>
+            </div>
+            <nav>
+                <a href="/" class="active">Главная</a>
+                <a href="/about">Новороссия</a>
+                <a href="/history">Герои</a>
+                <a href="/monuments" class="active">Памятники</a>
+                <a href="/tourism">Туризм</a>
+                <a href="/map">Карта</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        <div class="hero">
+            <h1>Хроники Новороссии</h1>
+            <p>Земля героев. Наследие для нового поколения.</p>
+            <p style="margin-top: 40px; font-size: 1.5em;">Команда <b>Yes2Day</b> | 10.11.2025</p>
+            <a href="/map" class="btn">Открыть карту Новороссии</a>
+        </div>
+    </main>
+
+
+    <section class="info-section">
+        <div class="info-grid">
+
+            <div class="info-block">
+                <h2>Хроники Новороссии</h2>
+                <p>Наш проект решает проблему <strong>фрагментирования информации</strong>:</p>
+                <ul>
+                    <li>В интернете данные о Новороссии, её истории и достопримечательностях разбросаны по разным источникам, что затрудняет их поиск и изучение.</li>
+                    <li>Низкая вовлечённость и интерес молодёжи к истории региона: Отсутствие интерактивных и мотивирующих инструментов для изучения исторического материала.</li>
+            
+                </ul>
+                <p><strong style="color:#2cc0ff;">Целевая аудитория — </strong>молодёжь от 7 до 35 лет.</p>
+                <p><strong style="color:#2cc0ff;">Решение: </strong>Telegram-бот с викториной</strong> + <strong>сайт с интерактивной картой и агрегатором туристических услуг</strong>.</p>
+                <p><strong>Уникальные характеристики:</strong></p>
+                
+            </div>
+
+
+            <div class="info-block">
+                <h2>Сотрудничество и реклама</h2>
+                <p>По вопросам партнёрства, рекламы, предложений и интеграций:</p>
+                <p>Телеграм:</p>
+                <ul>
+                    <li ><strong style="color:#2cc0ff;">Менеджер: </strong>Айвазов Данил</li>
+                    <li><strong style="color:#2cc0ff;">Кодер: </strong>Максимова Дарина</li>
+                    <li><strong style="color:#2cc0ff;">Дизайнер: </strong>Давидченко Святослав</li>
+                    <li><strong>Техническая поддержка:</strong> @Herald322Bot</li>
+                </ul>
+                <p style="text-align:center; font-weight:700; margin-top:20px;">
+                    Мы открыты к сотрудничеству с музеями, туроператорами, школами и медиа.
+                </p>
+            </div>
+        </div>
+    </section>
+    <div class="container">
+        <p style="text-align:center; max-width:1090px; margin:0 auto 80px; font-size:3rem; box-shadow: 0 0 40px rgba(255, 255, 255, 0.7); color:#ffffff;">
+        Хроники Новороссии -<br>
+        помним и гордимся.
+
+            
+        </p>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 Yes2Day | Новороссия — живая история</p>
+        </div>
+    </footer>
+
+    <script>
+
+        const blocks = document.querySelectorAll('.info-block');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        blocks.forEach(block => observer.observe(block));
+
+        // Шапка при скролле
+        window.addEventListener('scroll', () => {
+            document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+</html>

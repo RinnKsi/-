@@ -1,0 +1,153 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&family=Playfair+Display:wght@700;900&display=swap');
+
+.history-container {
+    max-width: 1300px;
+    margin: 120px auto 800px; 
+    padding: 0 30px;
+    position: relative;
+}
+
+
+.timeline {
+    position: relative;
+    padding: 100px 0 800px 0; 
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;                    
+    height: calc(100% + 800px);     
+    background: #000000;             
+    border-radius: 5px;
+    box-shadow: 0 0 40px rgba(255,215,0,0.7);
+    z-index: 1;
+}
+
+
+.timeline-item {
+    position: relative;
+    margin: 200px 0;                 
+    opacity: 0;
+    transform: translateY(80px);
+    transition: all 1.2s ease-out;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.timeline-item:nth-child(odd) .timeline-content {
+    float: left;
+    padding-right: 100px;
+    text-align: right;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    float: right;
+    padding-left: 100px;
+    text-align: left;
+}
+
+.timeline-dot {
+    position: absolute;
+    top: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    background: #FFD700;
+    border: 7px solid #000;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 0 40px rgba(255,215,0,1);
+}
+
+.timeline-year {
+    position: absolute;
+    top: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: #FFD700;
+    text-shadow: 5px 5px 20px rgba(0,0,0,0.9);
+    z-index: 5;
+}
+
+.timeline-item:nth-child(odd) .timeline-year { right: 55%; }
+.timeline-item:nth-child(even) .timeline-year { left: 55%; }
+
+.timeline-content {
+    width: 48%;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(22px);
+    border: 2px solid rgba(255,215,0,0.5);
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: 
+        0 30px 80px rgba(0,0,0,0.7),
+        0 0 40px rgba(255,215,0,0.3);
+    transition: all 0.6s;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.timeline-content:hover {
+    transform: translateY(-20px);
+    box-shadow: 
+        0 50px 100px rgba(0,0,0,0.9),
+        0 0 60px rgba(255,215,0,0.6);
+    border-color: #FFD700;
+}
+
+.timeline-img {
+    flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 5px solid #FFD700;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.8);
+}
+
+.timeline-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.timeline-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.7rem;
+    color: #FFD700;
+    margin-bottom: 18px;
+    text-shadow: 4px 4px 18px rgba(0,0,0,0.9);
+}
+
+.timeline-text p {
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #ffffff !important;
+    font-weight: 500;
+}
+
+/* Адаптив */
+@media (max-width: 992px) {
+    .timeline::before { left: 40px; }
+    .timeline-dot { left: 40px; }
+    .timeline-content { 
+        width: 100%; 
+        padding-left: 120px; 
+        padding-right: 30px; 
+        float: right !important; 
+        text-align: left !important; 
+    }
+    .timeline-year { left: 90px !important; font-size: 3rem; }
+    .timeline-item { margin: 150px 0; }
+}
